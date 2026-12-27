@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CLOUD &amp; POUCH — Магазин</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=5" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand-logo">
+          <span class="logo-dot"></span>
+          <span>CLOUD &amp; POUCH</span>
+          <span class="age-badge">18+</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button id="requestBtn" class="icon-btn icon-btn-accent" title="Заказать модель и вкус">✨ Под заказ</button>
+          <button id="ordersBtn" class="icon-btn" title="Мои заказы">📦 Заказы</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Поиск по вкусу, бренду или названию..." autocomplete="off" />
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav id="categoryTabs" class="tabs"></nav>
+
+    <!-- Brand & Stock Filters -->
+    <div class="filters-bar">
+      <div id="brandPills" class="pills-scroll"></div>
+      <button id="randomPickBtn" class="dice-btn" title="Подобрать случайно">🎲 Выбор дня</button>
+      <label class="stock-toggle">
+        <input type="checkbox" id="inStockOnly" checked />
+        <span>В наличии</span>
+      </label>
+    </div>
+
+    <!-- Product Grid -->
+    <main id="productGrid" class="product-grid">
+      <div class="loading">Загрузка каталога...</div>
+    </main>
+
+    <!-- Sticky Cart Bar -->
+    <div id="cartBar" class="cart-bar hidden">
+      <div class="cart-bar-info">
+        <span id="cartCountLabel">0 товаров</span>
+        <strong id="cartTotalLabel">0 ₽</strong>
+      </div>
+      <button id="openCartBtn" class="primary-btn">Корзина →</button>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <button class="modal-close" data-close="productModal">✕</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2>Корзина и оформление</h2>
+        <button class="modal-close-inline" data-close="cartModal">✕</button>
+      </div>
+      <div id="cartModalBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div id="ordersModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2>Мои заказы</h2>
+        <button class="modal-close-inline" data-close="ordersModal">✕</button>
+      </div>
+      <div id="ordersModalBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Custom Product Request Modal -->
+  <div id="requestModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-header">
+        <h2>✨ Заказать модель и вкус</h2>
+        <button class="modal-close-inline" data-close="requestModal">✕</button>
+      </div>
+      <div id="requestModalBody" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js?v=5"></script>
+</body>
+</html>

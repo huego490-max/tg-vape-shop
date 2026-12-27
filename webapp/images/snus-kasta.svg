@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" fill="url(#bg)"/>
+  <ellipse cx="120" cy="126" rx="52" ry="10" fill="#000" opacity="0.45"/>
+  <circle cx="120" cy="78" r="48" fill="#111827" stroke="url(#rim)" stroke-width="3.5"/>
+  <circle cx="120" cy="78" r="35" fill="#1f2937" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="120" y="76" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="2">KASTA</text>
+  <text x="120" y="91" text-anchor="middle" fill="#fca5a5" font-family="system-ui,sans-serif" font-size="8" font-weight="600">EXTRA STRONG</text>
+</svg>

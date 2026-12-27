@@ -1,0 +1,6 @@
+.venv
+__pycache__
+.pytest_cache
+.env
+shop.db
+.DS_Store

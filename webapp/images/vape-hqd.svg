@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#b45309" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pod" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" fill="url(#bg)"/>
+  <ellipse cx="120" cy="138" rx="30" ry="7" fill="#000" opacity="0.45"/>
+  <rect x="110" y="18" width="20" height="18" rx="5" fill="#18181b" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="98" y="34" width="44" height="98" rx="20" fill="url(#pod)" stroke="#fde68a" stroke-width="1.5"/>
+  <rect x="104" y="64" width="32" height="36" rx="8" fill="#0f172a" opacity="0.82"/>
+  <text x="120" y="81" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="11" font-weight="800" letter-spacing="1.2">HQD</text>
+  <text x="120" y="93" text-anchor="middle" fill="#fda4af" font-family="system-ui,sans-serif" font-size="7" font-weight="600">9000 PUFFS</text>
+</svg>

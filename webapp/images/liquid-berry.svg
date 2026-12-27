@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" fill="url(#bg)"/>
+  <ellipse cx="120" cy="140" rx="28" ry="6" fill="#000" opacity="0.45"/>
+  <path d="M114 20 L126 20 L128 34 L112 34 Z" fill="#a78bfa"/>
+  <rect x="108" y="34" width="24" height="14" rx="3" fill="#c084fc"/>
+  <rect x="96" y="48" width="48" height="86" rx="10" fill="url(#bottle)" stroke="#a78bfa" stroke-width="1.5"/>
+  <rect x="100" y="64" width="40" height="52" rx="5" fill="#0f172a" opacity="0.9"/>
+  <text x="120" y="86" text-anchor="middle" fill="#e9d5ff" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" letter-spacing="1">BRUSKO</text>
+  <text x="120" y="100" text-anchor="middle" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="7.5" font-weight="600">SALT · 30 ML</text>
+</svg>

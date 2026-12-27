@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tg-vape-shop
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: PAYMENT_CARD
+        value: 2200 7007 3218 6365 (Т-Банк)
+      - key: PAYMENT_SBP_PHONE
+        value: "89686163991"
+      - key: PAYMENT_SBP_BANK
+        value: Т-Банк
+      - key: SUPPORT_USERNAME
+        value: chernii_vlastellin
+      - key: DEV_MODE
+        value: "false"

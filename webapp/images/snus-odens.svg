@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" fill="url(#bg)"/>
+  <ellipse cx="120" cy="126" rx="52" ry="10" fill="#000" opacity="0.45"/>
+  <circle cx="120" cy="78" r="48" fill="#0f172a" stroke="url(#rim)" stroke-width="3.5"/>
+  <circle cx="120" cy="78" r="35" fill="#172554" stroke="#3b82f6" stroke-width="1.2" opacity="0.9"/>
+  <text x="120" y="75" text-anchor="middle" fill="#93c5fd" font-family="system-ui,sans-serif" font-size="12" font-weight="800" letter-spacing="1.8">ODENS</text>
+  <text x="120" y="90" text-anchor="middle" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="8" font-weight="600">COLD DRY · 22 MG</text>
+</svg>

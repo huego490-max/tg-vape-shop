@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#a21caf" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0abfc"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="160" fill="url(#bg)"/>
+  <ellipse cx="120" cy="126" rx="52" ry="10" fill="#000" opacity="0.45"/>
+  <circle cx="120" cy="78" r="48" fill="#18181b" stroke="url(#rim)" stroke-width="3.5"/>
+  <circle cx="120" cy="78" r="35" fill="#2e1065" stroke="#c084fc" stroke-width="1.2"/>
+  <text x="120" y="76" text-anchor="middle" fill="#f5d0fe" font-family="system-ui,sans-serif" font-size="14" font-weight="800" letter-spacing="2">ARQA</text>
+  <text x="120" y="91" text-anchor="middle" fill="#d8b4fe" font-family="system-ui,sans-serif" font-size="8" font-weight="600">POUCHES</text>
+</svg>
