@@ -1,3 +1,13 @@
+---
+title: TG Vape & Snus Shop
+emoji: 🛍
+colorFrom: green
+colorTo: gray
+sdk: docker
+app_port: 8080
+pinned: false
+---
+
 # TG Vape & Snus Shop (Telegram Mini App + Bot)
 
 Полноценный интернет-магазин в Telegram для продажи снюса, одноразовых электронных сигарет и жидкостей.
