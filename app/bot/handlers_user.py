@@ -7,6 +7,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from app.bot.ai_assistant import ask_shop_assistant
 from app.bot.keyboards import age_gate_kb, main_menu_kb, shop_inline_kb
 from app.config import Settings
 from app.db import (
@@ -199,3 +200,33 @@ async def on_receipt_uploaded(message: Message, settings: Settings, state: FSMCo
 @router.message(ReceiptStates.waiting_photo)
 async def on_receipt_invalid(message: Message) -> None:
     await message.answer("Пожалуйста, отправьте фото или файл (скриншот чека). Для отмены нажмите /start.")
+
+
+@router.message(F.text)
+async def on_user_free_text(message: Message, settings: Settings) -> None:
+    if not message.text or message.text.startswith("/"):
+        return
+    user = await get_user(settings.DB_PATH, message.from_user.id)
+    if not user or not user["is_adult_confirmed"]:
+        await message.answer("🔞 Сначала подтвердите, что вам есть 18 лет:", reply_markup=age_gate_kb())
+        return
+
+    reply_text = await ask_shop_assistant(
+        settings,
+        user_message=message.text,
+        user_name=message.from_user.first_name,
+    )
+    await message.answer(reply_text, parse_mode="HTML", reply_markup=shop_inline_kb(settings.WEBAPP_URL))
+
+
+@router.business_message(F.text)
+async def on_business_dm(message: Message, settings: Settings) -> None:
+    """Auto-replies to personal DMs when connected via Telegram Business."""
+    if not message.text or (message.from_user and message.from_user.id in settings.admin_id_list):
+        return
+    reply_text = await ask_shop_assistant(
+        settings,
+        user_message=message.text,
+        user_name=message.from_user.first_name if message.from_user else None,
+    )
+    await message.answer(reply_text, parse_mode="HTML")

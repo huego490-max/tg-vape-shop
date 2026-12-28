@@ -12,6 +12,7 @@ from app.bot.handlers_admin import router as admin_router
 from app.bot.handlers_user import router as user_router
 from app.config import get_settings
 from app.db import init_db
+from app.tunnel import run_auto_tunnel
 
 logging.basicConfig(
     level=logging.INFO,
@@ -42,11 +43,15 @@ async def main() -> None:
 
     logger.info("Starting WebApp API on http://%s:%s and Telegram Bot polling...", settings.HOST, settings.PORT)
 
-    api_task = asyncio.create_task(server.serve())
-    bot_task = asyncio.create_task(dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types()))
+    tasks = [
+        asyncio.create_task(server.serve()),
+        asyncio.create_task(dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())),
+    ]
+    if settings.AUTO_TUNNEL:
+        tasks.append(asyncio.create_task(run_auto_tunnel(settings)))
 
     done, pending = await asyncio.wait(
-        [api_task, bot_task],
+        tasks,
         return_when=asyncio.FIRST_COMPLETED,
     )
     for task in pending:

@@ -5,10 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CLOUD &amp; POUCH — Магазин</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <div id="app">
+    <!-- Hero Banner & Promo Strip -->
+    <section class="hero-wrap">
+      <div class="hero-banner">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+          <span class="hero-pill">🔥 Оригинальная продукция 18+</span>
+          <h1>Снюс от 400 ₽ &amp; Одноразки до 20 000 тяг</h1>
+          <p>Выбирайте любимый вкус ползунком прямо на карточке или закажите свою модель.</p>
+          <div class="hero-actions">
+            <button type="button" class="hero-btn-primary" onclick="jumpToCategory('snus')">🧊 Смотреть снюс</button>
+            <button type="button" class="hero-btn-ghost" onclick="jumpToCategory('disposables')">💨 Одноразки</button>
+          </div>
+        </div>
+      </div>
+      <div class="promo-strip">
+        <div class="promo-chip" onclick="openRequestModal()"><span>✨</span><b>Под заказ</b><small>Любой вкус</small></div>
+        <div class="promo-chip" onclick="document.getElementById('randomPickBtn').click()"><span>🎲</span><b>Выбор дня</b><small>Случайный микс</small></div>
+        <div class="promo-chip"><span>🚚</span><b>Доставка</b><small>Курьер / Самовывоз</small></div>
+      </div>
+    </section>
+
     <!-- Header -->
     <header class="header">
       <div class="header-top">
@@ -103,6 +124,6 @@
   <!-- Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/app.js?v=5"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

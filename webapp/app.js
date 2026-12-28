@@ -79,6 +79,14 @@ function getCartItems() {
   return items;
 }
 
+window.jumpToCategory = function (slug) {
+  state.selectedCategory = slug;
+  state.selectedBrand = "";
+  haptic("light");
+  loadCatalog();
+  document.getElementById("productGrid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
 window.selectFlavor = function (productId, flavor) {
   state.selectedFlavors[productId] = flavor;
   haptic("light");

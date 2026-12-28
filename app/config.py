@@ -21,11 +21,13 @@ class Settings(BaseSettings):
     PAYMENT_SBP_PHONE: str = "+7 999 123-45-67"
     PAYMENT_SBP_BANK: str = "Т-Банк"
     SUPPORT_USERNAME: str = "support"
+    GEMINI_API_KEY: str = ""
 
     HOST: str = "0.0.0.0"
     PORT: int = 8080
     DB_PATH: str = "shop.db"
     DEV_MODE: bool = False
+    AUTO_TUNNEL: bool = False
 
     @property
     def admin_id_list(self) -> List[int]:

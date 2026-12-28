@@ -157,3 +157,14 @@ def test_custom_product_request(client: TestClient) -> None:
     assert req["model_name"] == "Iceberg"
     assert req["flavor"] == "Арбуз-мята 50 мг"
     assert req["username"] == "requester"
+
+
+def test_ai_assistant_fallback(tmp_path: Path) -> None:
+    import asyncio
+    from app.bot.ai_assistant import ask_shop_assistant
+
+    db_file = str(tmp_path / "ai_test.db")
+    asyncio.run(init_db(db_file))
+    settings = Settings(BOT_TOKEN="123:TEST", DB_PATH=db_file, GEMINI_API_KEY="")
+    reply = asyncio.run(ask_shop_assistant(settings, "pafos", "Тест"))
+    assert "Pafos 20000" in reply
